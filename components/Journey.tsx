@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { allProjects, education, qualitest, rudhra, type Role } from "@/data/profile";
+import { allProjects, qualitest, rudhra, type Role } from "@/data/profile";
 import Reveal from "./Reveal";
 import ProjectCard from "./ProjectCard";
 import ProjectDrawer from "./ProjectDrawer";
@@ -11,14 +11,14 @@ function ChapterHead({ n, eyebrow, meta, score, title, text, current }: {
 }) {
   return (
     <Reveal className="chapter__head">
-      <div className={`serif outline chapter__num${current ? " chapter__num--current" : ""}`}>{n}</div>
+      <div className={`chapter__num${current ? " chapter__num--current" : ""}`}>{n}</div>
       <div className="chapter__meta">
         <span className="mono chapter__eyebrow">{eyebrow}</span>
         <span className="muted small">{meta}</span>
         <span className="mono muted xsmall">{score}</span>
       </div>
       <div className="chapter__main">
-        <h3 className="serif chapter__title">{title}</h3>
+        <h3 className="chapter__title">{title}</h3>
         <p className="chapter__text">{text}</p>
       </div>
     </Reveal>
@@ -84,24 +84,17 @@ export default function Journey() {
   const selected = allProjects.find((p) => p.id === openId);
 
   return (
-    <section id="journey" className="journey container">
-      <Reveal className="section-head">
-        <span className="mono eyebrow">(02) — The journey</span>
-        <h2 className="serif section-title">The long way <em>to</em> AI.</h2>
-        <p className="muted section-note">
-          Newest first: the work I&apos;m doing now, then back to physics. Open any project for its architecture and stack.
+    <section id="work" className="journey wrap">
+      <Reveal className="shead">
+        <h2 className="shead__title">My works</h2>
+        <p className="shead__note">
+          Newest first, across two companies. Open any project for its architecture, key figure and stack.
         </p>
       </Reveal>
 
       {/* Newest first: current role at the top, then rewind to where it started. */}
-      <WorkChapter id="work" n="04" role={rudhra} onOpen={open} current />
-      <WorkChapter n="03" role={qualitest} onOpen={open} />
-
-      {[...education].reverse().map((e, i) => (
-        <div key={e.n} id={i === 0 ? "education" : undefined} className="chapter">
-          <ChapterHead n={e.n} eyebrow={e.eyebrow} meta={e.place} score={e.score} title={e.title} text={e.text} />
-        </div>
-      ))}
+      <WorkChapter n="02" role={rudhra} onOpen={open} current />
+      <WorkChapter n="01" role={qualitest} onOpen={open} />
 
       {selected && <ProjectDrawer project={selected} closing={closing} onClose={close} onNext={next} />}
     </section>

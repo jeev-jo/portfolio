@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Big_Shoulders, Fraunces, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -9,10 +9,11 @@ const fraunces = Fraunces({
   variable: "--font-serif",
   display: "swap",
 });
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const shoulders = Big_Shoulders({ subsets: ["latin"], weight: ["800"], variable: "--font-display", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const title = "Ajay Jeevan Jose — AI Engineer";
+const title = "Ajay Jeevan Jose | AI / ML Engineer";
 const description =
   "AI/ML engineer building multi-agent LLM pipelines, hybrid RAG, fine-tuned transformer models and LLM evaluation, currently in pharma and life sciences.";
 
@@ -34,11 +35,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#F3F0E8" };
+export const viewport: Viewport = { themeColor: "#E98A33" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${shoulders.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available before paint; scroll-reveal hiding only applies with it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

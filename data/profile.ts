@@ -2,7 +2,7 @@
 
 export const links = {
   email: "ajayjeevanjose17@gmail.com",
-  linkedin: "https://www.linkedin.com/in/ajay-jeevan-j-360119109/",
+  linkedin: "https://www.linkedin.com/in/ajay-jeevan-jose",
   github: "https://github.com/jeev-jo",
   resume: "/Ajay_Jeevan_Jose_Resume.pdf",
 };
@@ -133,11 +133,14 @@ export const qualitest: Role = {
 // MLR Review scale, shown in the hero figures and the MLR project card.
 export const mlrScale = { agents: 50, checks: 400 };
 
+/** Projects running in production (shown in the hero); the rest of the portfolio is prototypes and internal tools. */
+export const productionProjects = 5;
+
 export const rudhra: Role = {
   company: "Rudhra Info Solutions",
   role: "Artificial Intelligence Engineer",
   shortRole: "AI Engineer",
-  place: "Chennai",
+  place: "Remote, Kerala",
   period: "Apr 2026 – Present",
   eyebrow: "Now · agents in pharma",
   blurb:
@@ -351,27 +354,32 @@ export const education: Education[] = [
   },
 ];
 
-export type StackGroup = { name: string; cols: number; tone: Tone; items: string[] };
+export type StackGroup = { name: string; cols: number; tone: Tone; blurb: string; items: string[] };
 
 export const stack: StackGroup[] = [
   {
     name: "AI / ML", cols: 2, tone: "dark",
+    blurb: "Multi-agent pipelines, tool use over MCP, hybrid and graph retrieval, and evaluation that keeps them honest.",
     items: ["LangChain", "LangGraph", "LlamaIndex", "MCP", "Anthropic API", "Azure OpenAI", "CrewAI", "Hugging Face", "Ollama", "Sentence Transformers", "Hybrid Retrieval", "Reranking", "Graph RAG", "LLM Evaluation", "TensorFlow", "Keras"],
   },
   {
     name: "Backend", cols: 1, tone: "light",
+    blurb: "Typed Python and TypeScript services with access control built in, from API to queue worker.",
     items: ["Python", "TypeScript", "FastAPI", "Node.js", "Express", "Pydantic", "SQLAlchemy", "Celery", "Next.js", "React", "RBAC / ABAC", "Microservices"],
   },
   {
     name: "Cloud & Data", cols: 1, tone: "light",
+    blurb: "Containerised deploys on AWS, Azure and GCP over Postgres, Redis and the vector store that fits.",
     items: ["Azure AI", "AWS Bedrock", "GCP", "Docker", "Kubernetes", "GitHub Actions", "PostgreSQL", "Redis", "Weaviate", "OpenSearch", "Neo4j", "Qdrant", "Pinecone", "pgvector", "FAISS"],
   },
   {
     name: "ML / NLP", cols: 2, tone: "light",
+    blurb: "Fully fine-tuned transformer classifiers: clean data, calibrated confidence, served through ONNX on CPU.",
     items: ["PyTorch", "Hugging Face Transformers", "ONNX Runtime", "scikit-learn", "NumPy", "SciPy", "Fine-tuning", "Text Classification", "Synthetic Data", "Confident Learning", "Calibration", "Error Analysis"],
   },
   {
     name: "Domain", cols: 2, tone: "blue",
+    blurb: "Pharma quality and compliance: the rules that decide whether an AI answer can be trusted and signed.",
     items: ["FDA 21 CFR Part 11", "GxP", "GAMP 5", "EU Annex 11", "EMA", "ICH", "SOP / URS authoring", "Veeva Vault"],
   },
 ];
@@ -382,6 +390,33 @@ export const certifications = [
   { issuer: "Udemy", title: "AI Engineer Core Track: LLMs, RAG, QLoRA, Agents" },
   { issuer: "Udemy", title: "Azure DevOps Fundamentals" },
 ];
+
+// ---------- Home page copy ----------
+
+// The big statement: `lead` is in ink, `rest` follows; words light up as they scroll by.
+export const statement = {
+  lead: "An AI answer is only as good as the evidence behind it.",
+  rest: "I make sure every one can be traced.",
+};
+
+export const offer = [
+  { title: "What I build", text: "Multi-agent LLM pipelines, hybrid retrieval and fine-tuned transformer models, from the first evaluation set to a monitored production service." },
+  { title: "Who it's for", text: "Pharma, life-sciences and other regulated teams who need AI answers they can audit, trace and sign off on." },
+  { title: "What you get", text: "Systems measured before they're tuned, with a citation on every fact and a human gate on anything risky." },
+];
+
+export const process = [
+  { n: "01", label: "First", title: "Measure", text: "Labelled test sets and an evaluation harness come first, so every change is scored with recall and ranking metrics instead of guessed.", tone: "chart" },
+  { n: "02", label: "Then", title: "Build", text: "Agents, retrieval and fine-tuned models wired into one pipeline, each step small enough to test on its own.", tone: "dark" },
+  { n: "03", label: "Always", title: "Verify", text: "Every quote checked against its source, every verdict tied to a stated fact, and a human approval gate for anything destructive.", tone: "light" },
+  { n: "04", label: "After", title: "Ship & watch", text: "Deployed through CI with per-request logs and dashboards, so a quality regression shows up before users notice it.", tone: "orange" },
+] as const;
+
+export const about = {
+  lead: "I'm Ajay.",
+  rest: "I studied physics, so I still test every idea against reality.",
+  text: "I build evaluation harnesses before tuning search, measure every change with recall and ranking metrics, and put verification layers between a language model and anything a reviewer will trust. Most recently that has meant pharma quality and compliance teams, where every answer has to be traced to its source.",
+};
 
 // Newest first — matches the order on the page, so "Next →" in the drawer walks it top to bottom.
 export const allProjects: Project[] = [...rudhra.projects, ...qualitest.projects];

@@ -1,40 +1,32 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { links } from "@/data/profile";
-import { DownloadIcon } from "./Icons";
 
+/** Floating bar that slides in once the hero has scrolled away (the hero has its own nav). */
 export default function Header() {
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setShown(!e.isIntersecting), { rootMargin: "-120px 0px 0px 0px" });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <header className="masthead">
-      <nav className="masthead__inner container" aria-label="Main">
-        <a href="#top" className="brand">
-          <span className="brand__badge serif">aj</span>
-          <span className="brand__text">
-            <span className="serif brand__name">Ajay Jeevan Jose</span>
-            <span className="brand__role">AI Engineer · Chennai</span>
-          </span>
-        </a>
-
-        <div className="navpills">
-          <a className="navpill" href="#journey">Work</a>
-          <a className="navpill" href="#education">Education</a>
-          <a className="navpill" href="#stack">Toolkit</a>
-          <a className="navpill" href="#contact">Contact</a>
-        </div>
-
-        <div className="masthead__links">
-          <a className="hlink" href={links.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn <span className="hl-arrow">↗</span>
-          </a>
-          <a className="hlink" href={links.github} target="_blank" rel="noopener noreferrer">
-            GitHub <span className="hl-arrow">↗</span>
-          </a>
-          <a className="hlink" href={`mailto:${links.email}`}>
-            Email <span className="hl-arrow">↗</span>
-          </a>
-          <a className="btn btn-ink" href={links.resume} download>
-            <DownloadIcon /> Résumé
-          </a>
-        </div>
+    <header className={`bar${shown ? " bar--on" : ""}`} aria-hidden={!shown}>
+      <a href="#top" className="bar__brand" tabIndex={shown ? 0 : -1}>Ajay</a>
+      <nav className="bar__nav" aria-label="Main">
+        <a href="#work" tabIndex={shown ? 0 : -1}>Work</a>
+        <a href="#stack" tabIndex={shown ? 0 : -1}>Toolkit</a>
+        <a href="#about" tabIndex={shown ? 0 : -1}>About</a>
+        <a href="#contact" tabIndex={shown ? 0 : -1}>Contact</a>
       </nav>
+      <a className="pill pill--orange" href={links.resume} download tabIndex={shown ? 0 : -1}>
+        Résumé <span className="pill__dot" aria-hidden="true">↓</span>
+      </a>
     </header>
   );
 }

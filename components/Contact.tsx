@@ -1,47 +1,68 @@
 import { links } from "@/data/profile";
 import Reveal from "./Reveal";
+import FitText from "./FitText";
 
+/** Closing call to action (dark card + portrait card), then the black footer with the name edge to edge. */
 export default function Contact() {
-  const rows = [
-    { label: "Email", value: links.email, href: `mailto:${links.email}`, external: false },
-    { label: "LinkedIn", value: "in/ajay-jeevan-j", href: links.linkedin, external: true },
-    { label: "GitHub", value: "github.com/jeev-jo", href: links.github, external: true },
-    { label: "Résumé", value: "Download PDF", href: links.resume, external: false, download: true },
-  ];
   return (
-    <footer id="contact" className="contact">
-      <div className="container contact__inner">
-        <Reveal className="contact__head">
-          <span className="mono eyebrow eyebrow--dim">(04) — Next chapter</span>
-          <h2 className="serif contact__title">
-            Let&apos;s build AI that <em>passes the audit.</em>
-          </h2>
-        </Reveal>
-
-        <div className="contact__rows">
-          {rows.map((r) => (
-            <a
-              key={r.label}
-              className="row-link"
-              href={r.href}
-              {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              {...(r.download ? { download: true } : {})}
-            >
-              <span className="mono row-link__label">{r.label}</span>
-              <span className="serif row-link__value">{r.value}</span>
-              <span className="row-link__arrow" aria-hidden="true">{r.download ? "↓" : "↗"}</span>
-            </a>
-          ))}
-        </div>
-
-        <div className="colophon">
-          <span className="serif colophon__mark">AJJ<span className="accent">.</span></span>
-          <div className="mono colophon__text">
-            <span>© {new Date().getFullYear()} Ajay Jeevan Jose</span>
-            <span>Set in Fraunces &amp; Geist · Kerala &amp; Chennai, India</span>
+    <>
+      <section className="cta wrap" aria-labelledby="cta-title">
+        <Reveal className="cta__card">
+          <span className="cta__pattern" aria-hidden="true" />
+          <h2 id="cta-title" className="cta__title">Let&apos;s build AI that passes the audit.</h2>
+          <div className="cta__foot">
+            <a className="pill pill--orange" href={`mailto:${links.email}`}>Write to me <span className="pill__dot" aria-hidden="true">→</span></a>
+            <div className="mono cta__status">
+              <span><i className="cta__live" /> Based in Kerala, India · Working remotely</span>
+              <span>{links.email}</span>
+            </div>
           </div>
+        </Reveal>
+        <Reveal className="cta__side">
+          <span className="mono cta__label">Elsewhere</span>
+          <div className="cta__links">
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href={links.resume} download>Résumé <span aria-hidden="true">↓</span></a>
+          </div>
+        </Reveal>
+      </section>
+
+      <footer id="contact" className="ft">
+        <div className="wrap ft__top">
+          <div className="ft__hello">
+            <span className="mono ft__label">Say hello</span>
+            <a className="ft__email" href={`mailto:${links.email}`}>
+              {links.email} <span className="ft__arrow" aria-hidden="true">→</span>
+            </a>
+            <span className="ft__status"><i className="cta__live" /> AI engineer · Kerala, India · Remote</span>
+          </div>
+          <nav className="ft__cols" aria-label="Footer">
+            <div>
+              <span className="mono ft__label">Site</span>
+              <a href="#work">Work</a>
+              <a href="#stack">Toolkit</a>
+              <a href="#about">About</a>
+              <a href="#education">Résumé</a>
+            </div>
+            <div>
+              <span className="mono ft__label">Profiles</span>
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={links.resume} download>Download CV</a>
+            </div>
+          </nav>
         </div>
-      </div>
-    </footer>
+
+        <div className="wrap">
+          <FitText className="ft__name">Ajay</FitText>
+        </div>
+
+        <div className="wrap ft__bottom">
+          <span>© {new Date().getFullYear()} Ajay Jeevan Jose. AI engineer.</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </>
   );
 }

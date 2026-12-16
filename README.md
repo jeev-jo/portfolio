@@ -15,10 +15,10 @@ Needs Node.js 20.9 or newer.
 
 ## Edit content
 
-All the text lives in **`data/profile.ts`**: projects, education, skills, certifications, links, the career start date (for the years-of-experience figure) and the MLR agent/check counts shown in the hero.
+All the text lives in **`data/profile.ts`**: projects, education, skills, certifications, links, the career start date (for the years-of-experience figure), the production project count shown in the hero, and the statement, process and about copy.
 Change it there. The components only handle layout.
 
-- **Photo:** replace `public/ajay.jpg`. Keep the file name, or update `components/PhotoTile.tsx`.
+- **Photos:** the hero uses `public/ajay-hero.png`, a cut-out with a transparent background (616 × 1002). If you change its size, update the aspect ratio and the ledge position in `.hx__figure` / `.hx__ledge` in `app/globals.css`. The About section uses `public/ajay.jpg`.
 - **Résumé:** replace `public/Ajay_Jeevan_Jose_Resume.pdf`. Keep the file name.
 - **Deep link to a project:** `https://your-site/#project-mlr` opens that project's panel on load.
 
@@ -43,9 +43,10 @@ Every push to `main` redeploys the site automatically.
 
 ```
 app/            layout (fonts, SEO), page, global styles, favicon
-components/     Header, Hero, Experience (live years count), Globe (CSS 3D), PhotoTile,
-                Journey, ProjectCard, ProjectArt (SVG project diagrams), ProjectDrawer,
-                Toolkit, Contact, Icons, Reveal, useTilt
+components/     Header (floating bar), Hero, Experience (live years count), Statement,
+                Journey (My works), ProjectCard, ProjectArt (SVG project diagrams),
+                ProjectDrawer, Toolkit (Five things), Process, About (+ résumé),
+                Contact (CTA + footer), FitText, Icons, Reveal, useTilt
 data/profile.ts all site content
-public/         photo and résumé PDF
+public/         photos and résumé PDF
 ```
