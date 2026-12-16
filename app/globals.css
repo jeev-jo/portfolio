@@ -173,7 +173,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hx__nav { display: flex; justify-content: flex-end; gap: 22px; font-size: 14px; font-weight: 500; }
 .hx__nav a:hover { color: var(--orange); }
-.hx__hello { font-size: 32px; line-height: 1.08; letter-spacing: -.045em; font-weight: 600; }
+.hx__hello { font-size: 28px; line-height: 1.1; letter-spacing: -.045em; font-weight: 600; }
 .hx__hello .o { color: #c4621f; }
 .hx__list { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
 .hx__list li::before { content: "— "; }
@@ -182,7 +182,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hx__cvcard strong { font-size: 18px; letter-spacing: -.03em; font-weight: 600; }
 .hx__cvcard > span { font-size: 13px; color: var(--grey); margin-bottom: 12px; }
 .hx__meta { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #c4621f; }
-.hx__meta span:last-child { color: var(--grey); text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 13px; }
+.hx__meta span:first-child { white-space: nowrap; }
+.hx__meta span:last-child { text-align: right;  color: var(--grey); text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 13px; }
 
 /* ============ Section heads ============ */
 .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px; }
@@ -435,7 +436,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ============ Responsive ============ */
 @media (max-width: 1180px) {
   .hx { grid-template-columns: minmax(0, 1fr) 340px; }
-  .hx__hello { font-size: 27px; }
+  .hx__hello { font-size: 24px; }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile { grid-column: span 1; grid-row: span 1; }
   .tile--wide { grid-column: span 2; }
@@ -451,12 +452,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hx { display: block; height: auto; max-height: none; min-height: 0; }
   .hx__panel { height: min(92svh, 760px); min-height: 560px; }
   .hx__name { font-size: 37vw; top: 13%; left: 16px; }
-  .hx__figure { right: 2%; height: 57%; }
-  /* On phones the buttons run under the arm, so the ledge stays but drops its text. */
-  .hx__ledge > * { display: none; }
+  .hx__figure { right: 9%; height: 57%; }
+  /* On phones the ledge keeps a compact stat; the buttons stack so they stay left of it. */
+  .hx__ledge { right: -8%; padding: 10px 8px 0 calc(9% + 2px); gap: 6px; align-items: flex-start; }
+  .hx__ledge-n { font-size: 30px; }
+  .hx__ledge-text { font-size: 11px; gap: 0; }
+  .hx__ledge-text .mono { display: none; }
+  .hx__ctas { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hx__bottom { right: auto; }
+  .hx__role { text-shadow: 0 1px 10px rgba(60,25,5,.55); }
   .hx__brand { left: 18px; top: 18px; }
   .hx__bottom { left: 18px; bottom: 20px; right: 18px; }
-    .hx__card { margin: 0 10px 10px; }
+  .hx__card { margin: 0 10px 10px; }
   .hx__nav { display: none; }
   .shead { flex-direction: column; align-items: flex-start; gap: 14px; }
   .shead__note { text-align: left; }

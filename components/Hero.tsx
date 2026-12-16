@@ -54,8 +54,8 @@ export default function Hero() {
 
         <div className="hx__intro">
           <p className="hx__hello">
-            Hi, I&apos;m <span className="o">Ajay</span>. I build <span className="o">AI that shows its work</span> for
-            pharma and life-sciences teams.
+            Hi, I&apos;m <span className="o">Ajay</span>. I build <span className="o">AI that shows its work</span>, from
+            multi-agent pipelines to fine-tuned models, for teams that can&apos;t afford a wrong answer.
           </p>
           <ul className="mono hx__list">
             <li>Multi-agent LLM pipelines</li>
