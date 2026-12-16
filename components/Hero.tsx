@@ -1,4 +1,4 @@
-import { experienceYears, links } from "@/data/profile";
+import { experienceYears, links, mlrScale, roleStart, rudhra } from "@/data/profile";
 import Experience from "./Experience";
 import PhotoTile from "./PhotoTile";
 import Globe from "./Globe";
@@ -49,15 +49,15 @@ export default function Hero() {
             <span className="mono eyebrow eyebrow--inv">Now</span>
           </div>
           <div>
-            <div className="serif bento__now-title">AI Engineer</div>
-            <div className="bento__now-sub">Rudhra Info Solutions · since Apr 2026</div>
+            <div className="serif bento__now-title">{rudhra.shortRole ?? rudhra.role}</div>
+            <div className="bento__now-sub">{rudhra.company} · since {roleStart(rudhra)}</div>
           </div>
         </div>
 
         <div className="card bento__stat bento__stat--small rise d5">
           <span className="eyebrow mono">Agents</span>
           <div>
-            <div className="serif stat-num">50+</div>
+            <div className="serif stat-num">{mlrScale.agents}+</div>
             <div className="muted small">pluggable compliance agents</div>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function Hero() {
             <span className="eyebrow mono">Rigor</span>
             <span className="muted small">compliance checks, one pipeline</span>
           </div>
-          <span className="serif stat-num stat-num--xl">400<em className="accent">+</em></span>
+          <span className="serif stat-num stat-num--xl">{mlrScale.checks}<em className="accent">+</em></span>
         </div>
 
         <div className="bento__links rise d6">

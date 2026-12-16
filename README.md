@@ -15,7 +15,7 @@ Needs Node.js 20.9 or newer.
 
 ## Edit content
 
-All the text lives in **`data/profile.ts`**: projects, education, skills, certifications and links.
+All the text lives in **`data/profile.ts`**: projects, education, skills, certifications, links, the career start date (for the years-of-experience figure) and the MLR agent/check counts shown in the hero.
 Change it there. The components only handle layout.
 
 - **Photo:** replace `public/ajay.jpg`. Keep the file name, or update `components/PhotoTile.tsx`.
@@ -43,8 +43,9 @@ Every push to `main` redeploys the site automatically.
 
 ```
 app/            layout (fonts, SEO), page, global styles, favicon
-components/     Header, Hero, Globe (CSS 3D), PhotoTile, Journey, ProjectCard,
-                ProjectDrawer, Toolkit, Contact, Reveal, useTilt
+components/     Header, Hero, Experience (live years count), Globe (CSS 3D), PhotoTile,
+                Journey, ProjectCard, ProjectArt (SVG project diagrams), ProjectDrawer,
+                Toolkit, Contact, Icons, Reveal, useTilt
 data/profile.ts all site content
 public/         photo and résumé PDF
 ```

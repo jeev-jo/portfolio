@@ -53,6 +53,8 @@ export type Project = {
 export type Role = {
   company: string;
   role: string;
+  /** Optional shorter title for tight spots such as the hero "Now" card. */
+  shortRole?: string;
   place: string;
   period: string;
   eyebrow: string;
@@ -128,9 +130,13 @@ export const qualitest: Role = {
   ],
 };
 
+// MLR Review scale, shown in the hero figures and the MLR project card.
+export const mlrScale = { agents: 50, checks: 400 };
+
 export const rudhra: Role = {
   company: "Rudhra Info Solutions",
   role: "Artificial Intelligence Engineer",
+  shortRole: "AI Engineer",
   place: "Chennai",
   period: "Apr 2026 – Present",
   eyebrow: "Now · agents in pharma",
@@ -255,13 +261,13 @@ export const rudhra: Role = {
       id: "mlr", code: "R·04", kind: "Multi-agent · RAG", title: "MLR Review",
       tone: "light", cols: 3, rows: 1,
       tagline: "AI-assisted Medical/Legal/Regulatory review for pharma promotional content, grounding every claim in approved source documents.",
-      metricShort: "50+ agents · 400+ checks", metric: "400+",
-      metricLabel: "compliance checks run by 50+ pluggable agents across Medical, Legal, Regulatory and Branding",
+      metricShort: `${mlrScale.agents}+ agents · ${mlrScale.checks}+ checks`, metric: `${mlrScale.checks}+`,
+      metricLabel: `compliance checks run by ${mlrScale.agents}+ pluggable agents across Medical, Legal, Regulatory and Branding`,
       summary:
         "An AI-assisted Medical/Legal/Regulatory compliance review system for pharma promotional content. I built the entire backend: a RAG-grounded, multi-agent LLM pipeline that validates every claim against approved source documents. Reviewers see the results in a Veeva Vault custom page that I contributed to.",
       flow: ["PDF extraction", "LLM classification", "50+ check agents, run concurrently", "Quote verification against source", "Report assembly"],
       highlights: [
-        "Built the entire backend: a 4-stage async pipeline (PDF extraction → LLM classification → concurrent check-agent execution → report assembly) with 50+ pluggable compliance-check agents running 400+ checks across Medical, Legal, Regulatory and Branding.",
+        `Built the entire backend: a 4-stage async pipeline (PDF extraction → LLM classification → concurrent check-agent execution → report assembly) with ${mlrScale.agents}+ pluggable compliance-check agents running ${mlrScale.checks}+ checks across Medical, Legal, Regulatory and Branding.`,
         "Architected an anti-hallucination verification layer that checks every LLM-cited quote against the actual retrieved source text before trusting it, with automatic fail-safes on unverifiable or cross-product evidence.",
         "Diagnosed and fixed a silent RAG retrieval-quality regression and a scheduler networking bug in the self-hosted retrieval service; planned its GCP-to-local-Docker migration.",
         "Prototyped OpenSearch (BM25 + kNN hybrid search, RRF fusion) as a comparative retrieval evaluation against the production Weaviate-based hybrid search.",
@@ -379,6 +385,11 @@ export const certifications = [
 
 // Newest first — matches the order on the page, so "Next →" in the drawer walks it top to bottom.
 export const allProjects: Project[] = [...rudhra.projects, ...qualitest.projects];
+
+/** "Apr 2026 – Present" → "Apr 2026". */
+export function roleStart(role: Role): string {
+  return role.period.split("–")[0].trim();
+}
 
 export function findRole(id: string): Role {
   return rudhra.projects.some((p) => p.id === id) ? rudhra : qualitest;
