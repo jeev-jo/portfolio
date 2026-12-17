@@ -19,7 +19,7 @@ export default function Hero() {
         {/* The ledge sits in the gap under the elbow, so the portrait leans on it. */}
         <div className="hx__figure">
           <Image
-            src="/ajay-hero.png"
+            src="/ajay-hero-2.png"
             alt="Ajay Jeevan Jose"
             fill
             priority

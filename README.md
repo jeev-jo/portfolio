@@ -18,7 +18,7 @@ Needs Node.js 20.9 or newer.
 All the text lives in **`data/profile.ts`**: projects, education, skills, certifications, links, the career start date (for the years-of-experience figure), the production project count shown in the hero, and the statement, process and about copy.
 Change it there. The components only handle layout.
 
-- **Photos:** the hero uses `public/ajay-hero.png`, a cut-out with a transparent background (616 × 1002). If you change its size, update the aspect ratio and the ledge position in `.hx__figure` / `.hx__ledge` in `app/globals.css`. The About section uses `public/ajay.jpg`.
+- **Photos:** the hero uses `public/ajay-hero-2.png`, a cut-out with a transparent background (623 × 1005). If you change its size, update the aspect ratio and the ledge position in `.hx__figure` / `.hx__ledge` in `app/globals.css`. The About section uses `public/ajay.jpg`.
 - **Résumé:** replace `public/Ajay_Jeevan_Jose_Resume.pdf`. Keep the file name.
 - **Deep link to a project:** `https://your-site/#project-mlr` opens that project's panel on load.
 
