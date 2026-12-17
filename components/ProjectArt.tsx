@@ -22,9 +22,9 @@ function Check({ x, y }: { x: number; y: number }) {
 type Art = { label: string; viewBox: string; body: ReactElement; compact?: { viewBox: string; body: ReactElement } };
 
 const art: Record<string, Art> = {
-  // R·01 — IKM: upload → security scan → queue workers → chunk/embed → per-repository shards → cited results
+  // R·01 — IKM: upload → security scan → autoscaled workers → chunk/embed → per-tenant shards → cited results
   ikm: {
-    label: "IKM pipeline: a document is uploaded, security-scanned, parsed by queue workers, chunked and embedded into per-repository index shards, then found by hybrid search with reranking and returned with a citation.",
+    label: "IKM pipeline: a document is uploaded, security-scanned, processed by workers that scale with the backlog, chunked and embedded into per-repository index shards, then found by hybrid search with reranking and returned with a citation.",
     viewBox: "0 0 760 220",
     body: (
       <>
@@ -40,8 +40,8 @@ const art: Record<string, Art> = {
         <path d="M177 99 l9 9 l17 -19" fill="none" className="s-hi" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
         <path d="M228 100 H278" className="s-mid" strokeWidth={1.4} />
         <path d="M273 95 L279 100 L273 105" fill="none" className="s-mid" strokeWidth={1.4} />
-        {[["PARSE", 58], ["OCR", 88], ["TABLES", 118]].map(([t, y]) => (
-          <g key={t as string}>
+        {[["WORKER", 58], ["WORKER", 88], ["WORKER", 118]].map(([t, y]) => (
+          <g key={y as number}>
             <rect x="284" y={y as number} width="56" height="22" rx="4" className="f-card s-ink" />
             <text x="312" y={(y as number) + 14} textAnchor="middle" fontSize="8" {...mono}>{t}</text>
           </g>
@@ -69,6 +69,8 @@ const art: Record<string, Art> = {
             <ellipse cx={cx} cy="70" rx="16" ry="6" className={i === 1 ? "f-hi s-onhi" : "f-card s-ink"} />
           </g>
         ))}
+        <text x="312" y="40" textAnchor="middle" fontSize="10" {...mono}>SCALES ON BACKLOG</text>
+        <path d="M284 48 H340" className="s-hi" strokeWidth={1.6} strokeDasharray="3 3" />
         <text x="625" y="40" textAnchor="middle" fontSize="10" {...mono}>HYBRID SEARCH · ONNX RERANK</text>
         <path d="M620 100 H644" className="s-hi" strokeWidth={1.6} />
         <path d="M639 95 L645 100 L639 105" fill="none" className="s-hi" strokeWidth={1.6} />
@@ -78,7 +80,7 @@ const art: Record<string, Art> = {
         ))}
         <rect x="662" y="122" width="40" height="14" rx="7" className="f-hi" />
         <text x="682" y="132" textAnchor="middle" fontSize="8" className="art-t art-t--onhi">p.12</text>
-        {[["UPLOAD", 72], ["SECURITY SCAN", 190], ["QUEUE WORKERS", 312], ["CHUNK · EMBED", 430], ["TENANT SHARDS", 560], ["CITED RESULT", 692]].map(([t, x]) => (
+        {[["UPLOAD", 72], ["SECURITY SCAN", 190], ["AUTOSCALED WORKERS", 312], ["CHUNK · EMBED", 430], ["TENANT SHARDS", 560], ["CITED RESULT", 692]].map(([t, x]) => (
           <text key={t as string} x={x as number} y="182" textAnchor="middle" fontSize="10" {...mono}>{t}</text>
         ))}
       </>
@@ -102,13 +104,13 @@ const art: Record<string, Art> = {
           <text x="130" y="80" textAnchor="middle" fontSize="8" {...mono}>SCAN</text>
           <path d="M160 40 H192" className="s-mid" strokeWidth={1.3} />
           <path d="M187 36 L192 40 L187 44" fill="none" className="s-mid" strokeWidth={1.3} />
-          {[["PARSE", 16], ["OCR", 34], ["TABLES", 52]].map(([t, y]) => (
-            <g key={t as string}>
+          {[["WORKER", 16], ["WORKER", 34], ["WORKER", 52]].map(([t, y]) => (
+            <g key={y as number}>
               <rect x="200" y={y as number} width="56" height="14" rx="3" className="f-card s-ink" />
               <text x="228" y={(y as number) + 10} textAnchor="middle" fontSize="7" {...mono}>{t}</text>
             </g>
           ))}
-          <text x="228" y="80" textAnchor="middle" fontSize="8" {...mono}>WORKERS</text>
+          <text x="228" y="80" textAnchor="middle" fontSize="8" {...mono}>AUTOSCALED</text>
           <path d="M228 86 V94 H42 V102" fill="none" className="s-mid" strokeWidth={1.3} />
           <path d="M38 97 L42 102 L46 97" fill="none" className="s-mid" strokeWidth={1.3} />
           {[0, 1, 2].flatMap((r) =>

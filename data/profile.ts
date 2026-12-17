@@ -149,14 +149,22 @@ export const rudhra: Role = {
     {
       id: "ikm", code: "R·01", kind: "RAG platform · Multi-tenant", title: "IKM RAG Platform",
       tone: "dark", cols: 4, rows: 2, featured: true,
-      tagline: "Rudhra's multi-tenant RAG engine for regulated documents: it ingests, secures, understands and searches SOPs, QC records and submissions, and returns every result with a citation.",
-      metricShort: "Multi-tenant index · ONNX reranker", metric: "8",
+      tagline: "Rudhra's multi-tenant RAG engine for regulated documents: it ingests, secures, understands and searches SOPs, QC records and submissions at scale, and returns every result with a citation.",
+      metricShort: "Multi-tenant index · autoscaled workers", metric: "8",
       metricLabel: "shippable roadmap steps I planned to move IKM onto Postgres, queue workers, tenant isolation and a versioned search index",
       summary:
         "IKM is the document platform and retrieval-augmented generation (RAG) backend behind Rudhra's life-sciences products. It takes regulated documents in, scans and understands them, and makes them searchable with citations while keeping each customer's data separate. I planned its architecture and own much of the retrieval, ingestion reliability, observability and deployment work, and I'm the main reviewer and integrator for the team's pull requests.",
-      flow: ["Upload & security scan", "Queue workers: parse, OCR, tables", "Chunk & embed into Weaviate", "Neo4j document graph", "Hybrid search + rerank", "Cited results"],
+      flow: ["Upload & security scan", "Durable job queue", "Autoscaled workers: parse, OCR, embed", "Per-tenant index shards", "Hybrid search + rerank", "Cited results"],
       highlights: [],
       highlightGroups: [
+        {
+          title: "Scaling and resilience",
+          items: [
+            "Designed the platform's path to production scale: stateless services that scale out across availability zones, with the data kept outside them, so losing a machine loses no data.",
+            "Made the database the record of every processing job, so a lost or repeated queue message cannot lose or double a document, and let each processing stage scale on its own backlog.",
+            "Kept one code base for a local sandbox install and a production install, switched by settings rather than code paths.",
+          ],
+        },
         {
           title: "Architecture",
           items: [
@@ -189,7 +197,7 @@ export const rudhra: Role = {
           ],
         },
       ],
-      tech: ["Python", "FastAPI", "PostgreSQL", "Weaviate", "Neo4j", "RabbitMQ", "Redis", "ONNX Runtime", "PaddleOCR", "Docker", "AWS EC2", "Caddy", "Grafana"],
+      tech: ["Python", "FastAPI", "PostgreSQL", "Weaviate", "Neo4j", "Kubernetes", "RabbitMQ", "Redis", "ONNX Runtime", "PaddleOCR", "Docker", "AWS EC2", "Caddy", "Grafana"],
     },
     {
       id: "crm", code: "R·02", kind: "Agent · Fine-tuned NLP", title: "CRM AI Assistant",

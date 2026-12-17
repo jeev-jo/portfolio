@@ -22,7 +22,7 @@ export default function About() {
     <>
       <section id="about" className="ab wrap">
         <Reveal className="ab__photo">
-          <Image src="/ajay.jpg" alt="Portrait of Ajay Jeevan Jose" fill sizes="(max-width: 900px) 100vw, 40vw" className="ab__img" />
+          <Image src="/ajay-office.jpg" alt="Portrait of Ajay Jeevan Jose" fill sizes="(max-width: 900px) 100vw, 40vw" className="ab__img" />
         </Reveal>
         <Reveal className="ab__text">
           <h2 className="ab__line">{about.lead} <span>{about.rest}</span></h2>
