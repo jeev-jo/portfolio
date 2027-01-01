@@ -53,14 +53,9 @@ export default function Contact() {
             </div>
           </nav>
         </div>
-
-        <div className="wrap">
-          <FitText className="ft__name">Ajay</FitText>
-        </div>
-
         <div className="wrap ft__bottom">
           <span>© {new Date().getFullYear()} Ajay Jeevan Jose. AI engineer.</span>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top"  >Back to top ↑</a>
         </div>
       </footer>
     </>
